@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>კალათა · Cute Lamp</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/cute-alert.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="container header-container">
+        <div class="logo">
+          <h1>
+            <a href="index.html" title="მთავარ გვერდზე დაბრუნება"><i class="fas fa-store"></i> Shop</a>
+          </h1>
+        </div>
+        <div class="header-icons">
+          <a href="auth.html" id="authLink" title="ავტორიზაცია"><i class="fas fa-user"></i></a>
+          <a href="cart.html" class="cart-icon" title="კალათა">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartCount">0</span>
+          </a>
+          <a
+            href="chat-bot.html"
+            title="techno life Chat Bot"
+            class="chat-bot-link"
+          >
+            <i class="fas fa-robot"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container cart-container">
+      <h2>🛒 შენი კალათა</h2>
+      <div id="cartItems" class="cart-grid">
+        <div class="loading">იტვირთება...</div>
+      </div>
+
+      <div id="cartSummary" class="cart-summary">
+        <h3>ჯამი: <span id="totalPrice">0</span> ₾</h3>
+        
+        <!-- გადახდის მეთოდები -->
+        <div class="payment-methods">
+          <h4><i class="fas fa-credit-card"></i> გადახდის მეთოდი</h4>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="visa" checked>
+              <span class="payment-card">
+                <i class="fab fa-cc-visa"></i>
+                Visa
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="mastercard">
+              <span class="payment-card">
+                <i class="fab fa-cc-mastercard"></i>
+                Mastercard
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="paypal">
+              <span class="payment-card">
+                <i class="fab fa-paypal"></i>
+                PayPal
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="applepay">
+              <span class="payment-card">
+                <i class="fab fa-apple-pay"></i>
+                Apple Pay
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="googlepay">
+              <span class="payment-card">
+                <i class="fab fa-google-pay"></i>
+                Google Pay
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- ბარათის დეტალები -->
+        <div class="card-details" id="cardDetails">
+          <h4><i class="fas fa-credit-card"></i> ბარათის დეტალები</h4>
+          
+          <div class="card-type-icons">
+            <i class="fab fa-cc-visa" title="Visa"></i>
+            <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+            <i class="fab fa-cc-amex" title="American Express"></i>
+          </div>
+          
+          <div class="form-group">
+            <label for="cardNumber">
+              <i class="fas fa-credit-card"></i> ბარათის ნომერი
+            </label>
+            <input 
+              type="text" 
+              id="cardNumber" 
+              placeholder="1234 5678 9012 3456" 
+              maxlength="19"
+              autocomplete="off"
+            >
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expiryDate">
+                <i class="far fa-calendar-alt"></i> ვადა
+              </label>
+              <input 
+                type="text" 
+                id="expiryDate" 
+                placeholder="MM/YY" 
+                maxlength="5"
+                autocomplete="off"
+              >
+            </div>
+            <div class="form-group">
+              <label for="cvv">
+                <i class="fas fa-lock"></i> CVV
+              </label>
+              <input 
+                type="text" 
+                id="cvv" 
+                placeholder="123" 
+                maxlength="3"
+                autocomplete="off"
+              >
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="cardName">
+              <i class="fas fa-user"></i> მფლობელის სახელი
+            </label>
+            <input 
+              type="text" 
+              id="cardName" 
+              placeholder="ROB PATRICKSON"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <!-- PayPal ინფო -->
+        <div class="paypal-info" id="paypalInfo">
+          <i class="fab fa-paypal" title="PayPal"></i>
+          <p>თქვენ გადამისამართდებით PayPal-ის უსაფრთხო გვერდზე</p>
+        </div>
+
+        <!-- Apple Pay ინფო -->
+        <div class="applepay-info" id="applepayInfo">
+          <i class="fab fa-apple-pay" title="Apple Pay"></i>
+          <p>განაგრძეთ Apple Pay-ით</p>
+        </div>
+
+        <!-- Google Pay ინფო -->
+        <div class="googlepay-info" id="googlepayInfo">
+          <i class="fab fa-google-pay" title="Google Pay"></i>
+          <p>განაგრძეთ Google Pay-ით</p>
+        </div>
+
+        <!-- ღილაკები -->
+        <button id="checkoutBtn" class="btn btn-block" title="გადახდა">
+          <i class="fas fa-lock"></i> გადახდა
+        </button>
+        <button id="clearCartBtn" class="btn btn-secondary btn-block" title="კალათის დაცლა">
+          <i class="fas fa-trash"></i> კალათის დაცლა
+        </button>
+      </div>
+
+      <div id="emptyCartMessage" class="empty-cart">
+        <p>კალათა ცარიელია</p>
+        <a href="index.html" class="btn" title="პროდუქტების ნახვა">დაათვალიერე პროდუქტები</a>
+      </div>
+    </div>
+
+    <script src="js/cute-alert.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
